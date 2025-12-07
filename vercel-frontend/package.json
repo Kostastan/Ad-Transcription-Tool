@@ -1,0 +1,9 @@
+{
+  "name": "meta-ads-transcription-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Meta Ads Transcription Tool",
+  "scripts": {
+    "deploy": "vercel --prod"
+  }
+}
+

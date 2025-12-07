@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Ads Transcription Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Meta Ads Transcription Tool</h1>
+            <p class="subtitle">Extract and transcribe video ads from Meta Ads Library</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="adUrl" 
+                        placeholder="Paste Meta Ads Library URL here (e.g., https://www.facebook.com/ads/library/?id=...)"
+                        aria-label="Meta Ads Library URL"
+                    >
+                    <button id="transcribeBtn" onclick="transcribeAd()">
+                        <span id="btnText">Transcribe Ad</span>
+                        <span id="btnLoader" class="loader hidden"></span>
+                    </button>
+                </div>
+                <p class="help-text">
+                    💡 <strong>Tip:</strong> Find ads at 
+                    <a href="https://www.facebook.com/ads/library" target="_blank" rel="noopener">facebook.com/ads/library</a>
+                </p>
+            </div>
+
+            <!-- Error message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <!-- Loading state -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Processing your request...</p>
+                <p class="loading-details">This may take 1-3 minutes depending on video length</p>
+            </div>
+
+            <!-- Results section -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>📝 Video Transcription</h2>
+                        <button class="copy-btn" onclick="copyToClipboard('transcription')">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div id="transcription" class="result-content"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>📄 Ad Copy</h2>
+                        <button class="copy-btn" onclick="copyToClipboard('adCopy')">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div id="adCopy" class="result-content"></div>
+                </div>
+
+                <div class="metadata-grid">
+                    <div class="metadata-card">
+                        <h3>⏱️ Run Duration</h3>
+                        <p id="runDuration" class="metadata-value">-</p>
+                    </div>
+
+                    <div class="metadata-card">
+                        <h3>📱 Platform</h3>
+                        <p id="platform" class="metadata-value">-</p>
+                    </div>
+
+                    <div class="metadata-card">
+                        <h3>👤 Page</h3>
+                        <p id="pageName" class="metadata-value">-</p>
+                    </div>
+
+                    <div class="metadata-card full-width">
+                        <h3>🔗 Original Ad Link</h3>
+                        <a id="adLink" href="#" target="_blank" rel="noopener" class="metadata-link">-</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ for ad analysis | Powered by Whisper AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
