@@ -1,112 +1,132 @@
-# Meta Ads Transcription Tool
+# 🎬 Meta Ads Transcription Tool
 
-A web application that extracts and transcribes video ads from Meta Ads Library. Simply paste a Meta Ads Library URL to get the full video transcription, ad copy, run duration, and more.
+A powerful web application that extracts and transcribes video advertisements from Meta's Ads Library using AI.
 
-## Features
+[![Deploy Frontend to Vercel](https://vercel.com/button)](https://vercel.com/new/clone)
 
-- 🎥 Extracts video from Meta Ads Library
-- 📝 Transcribes video content using Whisper AI (local, free)
-- 📋 Extracts ad copy and description
-- ⏱️ Shows how long the ad has been running
-- 🔗 Provides link to the original ad
-- 📋 Easy copy-to-clipboard functionality
+## ✨ Features
 
-## Prerequisites
+- 🎥 **Video Transcription** - Automatically transcribe video ads using Whisper AI
+- 📝 **Ad Copy Extraction** - Extract text descriptions from ads
+- ⏱️ **Run Duration** - See how long ads have been running
+- 📱 **Platform Detection** - Identify Facebook, Instagram, etc.
+- 🔗 **Direct Links** - Get links back to original ads
+- 📋 **Copy to Clipboard** - Easy one-click copying
+- 🌐 **Split Architecture** - Frontend on Vercel, Backend on Render/Railway
 
-- Python 3.8 or higher
-- FFmpeg (required for audio processing)
+## 🚀 Quick Start
 
-### Install FFmpeg
+### For Users
 
-**macOS:**
+1. Visit the deployed app (see Deployments section)
+2. Enter a Meta Ads Library URL
+3. Click "Transcribe Ad"
+4. Wait 1-3 minutes
+5. Get your results!
+
+### For Developers
+
+**Local Setup:**
 ```bash
-brew install ffmpeg
-```
-
-**Ubuntu/Debian:**
-```bash
-sudo apt update
-sudo apt install ffmpeg
-```
-
-**Windows:**
-Download from [ffmpeg.org](https://ffmpeg.org/download.html) and add to PATH.
-
-## Installation
-
-1. Clone or download this repository
-
-2. Create a virtual environment:
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-4. Install Playwright browsers:
-```bash
-playwright install chromium
-```
-
-5. Copy `.env.example` to `.env` (optional, uses defaults):
-```bash
-cp .env.example .env
-```
-
-## Usage
-
-1. Start the application:
-```bash
+./setup.sh
+source venv/bin/activate
 python app.py
 ```
 
-2. Open your browser and navigate to:
+**Deploy:**
+- **Frontend:** Deploy `vercel-frontend/` to Vercel
+- **Backend:** Deploy main directory to Render/Railway
+
+See [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for detailed instructions.
+
+## 📁 Project Structure
+
 ```
-http://localhost:5000
+├── app.py                    # Flask backend API
+├── scraper.py               # Meta Ads scraper
+├── transcriber.py           # Whisper transcription
+├── templates/               # Original Flask templates
+├── static/                  # Original static files
+├── vercel-frontend/         # Standalone frontend for Vercel
+│   └── public/             # HTML, CSS, JS
+├── requirements.txt         # Python dependencies
+└── docs/                   # Extensive documentation
 ```
 
-3. Paste a Meta Ads Library URL (e.g., `https://www.facebook.com/ads/library/?id=XXXXX`)
+## 🛠️ Tech Stack
 
-4. Click "Transcribe Ad" and wait for processing
+- **Backend:** Python, Flask, Playwright, OpenAI Whisper
+- **Frontend:** HTML, CSS, Vanilla JavaScript
+- **Deployment:** Vercel (frontend), Render/Railway (backend)
 
-5. View and copy the results:
-   - Video transcription
-   - Ad copy
-   - Run duration
-   - Original ad link
+## 📖 Documentation
 
-## How It Works
+- [QUICKSTART.md](QUICKSTART.md) - Get started in 5 minutes
+- [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) - Deploy to Vercel + Render
+- [OVERVIEW.md](OVERVIEW.md) - Complete project overview
+- [USAGE_EXAMPLES.md](USAGE_EXAMPLES.md) - Real-world usage examples
+- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) - Common issues and solutions
 
-1. **Scraping**: Uses Playwright to load the Meta Ads Library page and extract video URLs, ad copy, and metadata
-2. **Download**: Downloads the video file using yt-dlp
-3. **Transcription**: Processes the video with OpenAI Whisper (local model)
-4. **Display**: Shows all extracted information in a clean, copyable format
+## 🎯 Use Cases
 
-## Troubleshooting
+- **Competitive Analysis** - Study competitor ad messaging
+- **Market Research** - Identify industry trends
+- **Content Creation** - Get inspiration for your own ads
+- **Training** - Build libraries of effective ad copy
 
-### "FFmpeg not found"
-Make sure FFmpeg is installed and accessible in your PATH.
+## 💰 Cost
 
-### "Playwright browser not found"
-Run `playwright install chromium` to install the required browser.
+- **Vercel Frontend:** FREE
+- **Render/Railway Backend:** FREE tier available
+- **Total:** $0/month for personal use
 
-### Slow transcription
-The first run downloads the Whisper model (~140MB for base model). Subsequent transcriptions are faster. For better speed, use the "tiny" model in `.env` (less accurate).
+## 🚀 Deployments
 
-## Configuration
+### Deploy Frontend to Vercel
 
-Edit `.env` to customize:
-- `WHISPER_MODEL`: Choose model size (tiny, base, small, medium, large)
-  - tiny: Fastest, least accurate
-  - base: Good balance (default)
-  - small: Better accuracy, slower
-  - medium/large: Best accuracy, much slower
+```bash
+cd vercel-frontend
+npm i -g vercel
+vercel --prod
+```
 
-## License
+### Deploy Backend to Render
 
-MIT License - feel free to use and modify as needed.
+1. Go to [render.com](https://render.com)
+2. New Web Service
+3. Connect this GitHub repo
+4. Build: `pip install -r requirements.txt && playwright install chromium`
+5. Start: `python app.py`
+6. Deploy!
+
+See [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for detailed steps.
+
+## 📋 Requirements
+
+- Python 3.8+
+- FFmpeg
+- 4GB+ RAM (for Whisper)
+- Internet connection
+
+## 🤝 Contributing
+
+Feel free to fork, improve, and submit PRs!
+
+## 📄 License
+
+MIT License - Use freely for personal or commercial projects
+
+## 🙏 Acknowledgments
+
+- OpenAI Whisper for transcription
+- Meta Ads Library for ad data
+- Playwright for web scraping
+
+## ⭐ Star This Repo
+
+If you find this useful, please star the repo!
+
+---
+
+**Made with ❤️ for ad analysis | Powered by Whisper AI**
 
